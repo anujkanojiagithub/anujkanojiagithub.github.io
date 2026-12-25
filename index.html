@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuj Kanojia, backend engineer</title>
+<meta name="description" content="Backend engineer in Delhi with 7+ years of Python, Django and FastAPI across media, fintech and e-commerce.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Anuj Kanojia, backend engineer">
+<meta property="og:description" content="Python, Django and FastAPI. 7+ years across media, fintech and e-commerce.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f0bd5b'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-weight='700' font-size='32' fill='%2313222d'%3EAK%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/files/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/files/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/files/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+
+/* Change the colours of the whole site here */
+:root{
+  --bg:#13222d; --panel:#1a2e3b; --line:#355061;
+  --text:#e3ecf1; --muted:#a5bac7;
+  --live:#f0bd5b; --down:#f58f82;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--sans)}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--mono);font-weight:500;line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0;max-width:62ch}
+a{color:var(--text);text-decoration-color:var(--live);text-underline-offset:.25em;text-decoration-thickness:2px}
+a:hover{color:var(--live)}
+:focus-visible{outline:3px solid var(--live);outline-offset:3px}
+
+.top{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;padding-block:1.5rem}
+.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem}
+.top a{text-decoration:none;padding-block:.35rem}
+.top .name{font-family:var(--mono);font-weight:500;color:var(--live)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3.5rem;align-items:center;padding-block:4rem 5rem}
+.hero h1{font-size:clamp(3.6rem,8.2vw,6rem);line-height:.98;letter-spacing:-.05em}
+.hero .role{font:500 1.35rem/1.35 var(--mono);color:var(--live);margin-top:1.5rem}
+.hero .pitch{font-size:1.25rem;line-height:1.45;color:var(--text)}
+.hero p{margin-top:1.25rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;margin-top:2rem}
+.primary{background:var(--live);color:#13222d;font-weight:600;padding:.7rem 1.15rem;text-decoration:none;border-radius:3px}
+.primary:hover{background:#ffd27a;color:#13222d}
+
+.demo{background:var(--panel);border:1px solid var(--line);padding:1.5rem;min-width:0}
+.demo h2{font-size:1.1rem}
+.demo>p{font-size:.95rem;color:var(--muted);margin-top:.5rem}
+.net{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;margin-top:1.25rem;min-height:21rem}
+.net canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.router{position:relative;background:var(--bg);border:1px solid var(--live);padding:.8rem .7rem;font:500 .85rem/1.35 var(--mono)}
+.nodes{grid-column:3;position:relative;display:grid;gap:.4rem;list-style:none;margin:0;padding:0}
+.nodes button{display:flex;justify-content:space-between;gap:1rem;width:10.2rem;background:var(--bg);font:500 .85rem var(--mono);align-items:center;min-height:2.35rem}
+.nodes button[aria-pressed=false]{border-style:dashed;border-color:var(--down);color:var(--down)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1rem 0 0}
+.stats div{display:flex;flex-direction:column-reverse}
+.stats dt{font-weight:400;font-size:.88rem;color:var(--muted)}
+.stats dd{margin:0;color:var(--text);font:500 1.15rem var(--mono)}
+button{font:400 .92rem var(--sans);color:var(--text);background:transparent;border:1px solid var(--line);border-radius:3px;min-height:2.5rem;padding:.3rem .7rem;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--live)}
+button:disabled{color:var(--muted);cursor:not-allowed}
+.status{min-height:3.2em;margin-top:.8rem;color:var(--text)!important}
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.6rem}
+input[type=range]{width:100%;accent-color:var(--live);height:2rem;margin:0}
+
+.term{background:#0d1922;border:1px solid var(--line);font:500 .92rem/1.65 var(--mono)}
+.out{height:19rem;overflow:auto;padding:1.25rem 1.25rem .5rem;overflow-wrap:anywhere}
+.out div{white-space:pre-wrap;min-height:1.65em}
+.out .cmd{color:var(--live)}.out .err{color:var(--down)}
+.term form{display:flex;gap:.7rem;align-items:center;padding:.5rem 1.25rem .9rem;color:var(--live)}
+.term input{flex:1;min-width:0;background:transparent;border:0;color:var(--text);font:500 1rem var(--mono);padding:.45rem .3rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.chips button{font-family:var(--mono);font-weight:500}
+.lead{color:var(--muted);margin:-1.25rem 0 1.5rem}
+
+.try{margin-top:1.25rem;border:1px solid var(--line);background:var(--panel);padding:1.1rem 1.25rem}
+.try label{display:block;font-weight:600}
+.try .note{font-size:.92rem;color:var(--muted);margin-top:.8rem}
+.try input[type=search]{width:100%;margin-top:.5rem;background:var(--bg);border:1px solid var(--line);color:var(--text);font:500 1rem var(--mono);padding:.65rem .75rem;border-radius:3px}
+.hits{list-style:none;margin:.75rem 0 0;padding:0;min-height:10.5rem}
+.hits li{display:grid;grid-template-columns:minmax(0,1fr) 5rem 2.4rem;gap:.75rem;align-items:center;padding:.3rem 0}
+.hits mark{background:none;color:var(--live);font-weight:600}
+.hits .track,.day{height:.6rem;background:var(--bg)}
+.bar{height:100%;background:var(--live);transition:width .25s ease}
+.bar.late{background:var(--down)}
+.hits .num{font:500 .88rem var(--mono);text-align:right}
+.day{margin:.4rem 0 .8rem}
+details{margin-top:1.25rem;border:1px solid var(--line);background:var(--panel)}
+summary{cursor:pointer;padding:.75rem 1.25rem;font-weight:600}
+details p{padding:0 1.25rem;color:var(--muted);font-size:.92rem}
+pre{margin:0;padding:1rem 1.25rem 1.25rem;overflow-x:auto;font:500 .87rem/1.6 var(--mono)}
+pre b{font-weight:500;color:var(--live)}pre i{font-style:normal;color:var(--muted)}
+
+section{border-top:1px solid var(--line);padding-block:4rem}
+section>h2{font-size:1.6rem;margin-bottom:2.25rem}
+.case{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:.75rem 3rem}
+.case+.case{margin-top:3rem}
+.result{font:500 1.15rem/1.45 var(--mono);color:var(--live)}
+.case h3{font-size:1.2rem}
+.case .where{color:var(--muted);margin:.2rem 0 .75rem}
+
+.job{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:.4rem 3rem}
+.job+.job{margin-top:2.25rem}
+.job time,.job .dates{color:var(--muted)}
+.job h3{font-size:1.1rem}
+.job p{margin-top:.4rem}
+dl{margin:0;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:.9rem 3rem}
+dt{font-weight:600}dd{margin:0;color:var(--muted)}
+.contact p{font-size:1.15rem}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-top:1.5rem}
+.links a{padding-block:.35rem;overflow-wrap:anywhere}
+
+@media(max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:2.5rem;padding-block:2rem 3.5rem}
+  .case,.job,dl{grid-template-columns:minmax(0,1fr)}
+  dl{gap:.2rem}dd{margin-bottom:1rem}
+  section{padding-block:3rem}
+}
+@media(max-width:460px){
+  .demo{padding:1.1rem}
+  .nodes button{width:8.4rem;padding-inline:.55rem;gap:.4rem}
+  .router{padding:.6rem .5rem;font-size:.78rem}
+  .out{height:22rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="name" href="#main">Anuj Kanojia</a>
+  <nav aria-label="Main">
+    <a href="#terminal">Terminal</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Anuj<br>Kanojia</h1>
+      <p class="role">Backend engineer, Python</p>
+      <p class="pitch">I build backends that keep running when a vendor doesn’t.</p>
+      <p>7+ years of Django and FastAPI across media, fintech and e-commerce, at EPAM Systems, HT Media, Unthinkable Solutions and MapMyIndia. Based in Delhi and open to senior backend roles.</p>
+      <div class="actions">
+        <a class="primary" href="resume.pdf">View resume</a>
+        <a href="https://github.com/anujkanojiagithub">GitHub</a>
+        <a href="https://linkedin.com/in/anujkanojia13">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="demo" id="demo">
+      <h2>Take a phone vendor down</h2>
+      <p>At HT Media I replaced a single IVR (automated calling) vendor with a framework that supports five. Click any vendor in this simplified model and watch its calls reroute.</p>
+      <div class="net" id="net">
+        <canvas id="wires" aria-hidden="true"></canvas>
+        <div class="router" id="router">IVR<br>framework</div>
+        <ul class="nodes" id="vendors"></ul>
+      </div>
+      <dl class="stats">
+        <div><dt>Connected</dt><dd id="s-ok">0</dd></div>
+        <div><dt>Rerouted</dt><dd id="s-re">0</dd></div>
+        <div><dt>Waiting</dt><dd id="s-wait">0</dd></div>
+      </dl>
+      <p class="status" id="status" role="status"></p>
+      <div class="controls">
+        <button type="button" id="pause">Pause</button>
+        <button type="button" id="add">Add a vendor</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+      <noscript><p>Turn on JavaScript to try the model.</p></noscript>
+    </div>
+  </div>
+
+  <section id="terminal">
+    <h2>Query my resume</h2>
+    <p class="lead">Type a command or pick one below. Tab completes, and the up arrow brings back your last command.</p>
+    <div class="term">
+      <div class="out" id="out" role="log" aria-label="Terminal output" tabindex="0"></div>
+      <form id="tform"><span aria-hidden="true">anuj $</span><input id="tin" aria-label="Terminal command" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"></form>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section id="work">
+    <h2>Selected work</h2>
+
+    <article class="case">
+      <p class="result">From 1 vendor to 5, with room for more</p>
+      <div>
+        <h3>Pluggable IVR framework</h3>
+        <p class="where">HT Media</p>
+        <p>Every call depended on one vendor, so its problems became ours. I put vendor integration behind a common layer, so a new vendor plugs in without changes to the rest of the system. That removed the single-vendor risk and prevented service disruption.</p>
+        <details>
+          <summary>See the pattern in Python</summary>
+          <p>A sketch of the idea, written for this page. It isn’t HT Media’s code.</p>
+<pre tabindex="0"><code><b>class</b> Vendor(Protocol):
+    name: str
+    <b>def</b> is_up(self) -> bool: ...
+    <b>def</b> place_call(self, number: str) -> Call: ...
+
+<b>class</b> Router:
+    <b>def</b> __init__(self, vendors: Iterable[Vendor]):
+        self.vendors = deque(vendors)
+
+    <b>def</b> place_call(self, number: str) -> Call:
+        <b>for</b> _ <b>in</b> range(len(self.vendors)):
+            vendor = self.vendors[0]
+            self.vendors.rotate(-1)      <i># share the load</i>
+            <b>if not</b> vendor.is_up():
+                <b>continue</b>
+            <b>try</b>:
+                <b>return</b> vendor.place_call(number)
+            <b>except</b> VendorError:
+                <b>continue</b>                 <i># try the next one</i>
+        <b>raise</b> NoVendorAvailable(number)</code></pre>
+        </details>
+      </div>
+    </article>
+
+    <article class="case">
+      <p class="result">About 10 recruiter hours saved a week</p>
+      <div>
+        <h3>Co-Pilot candidate screening</h3>
+        <p class="where">HT Media</p>
+        <p>Recruiters were screening candidates by hand. I designed and built Co-Pilot, which screens them automatically and gives that time back.</p>
+      </div>
+    </article>
+
+    <article class="case">
+      <p class="result">185% increase in product sales</p>
+      <div>
+        <h3>E-commerce search</h3>
+        <p class="where">Unthinkable Solutions</p>
+        <p>I delivered a new search module for an e-commerce client, built with Elasticsearch and Django.</p>
+        <div class="try">
+          <label for="q">Search a sample shop, typos included</label>
+          <input type="search" id="q" value="runing shoes" autocomplete="off" spellcheck="false">
+          <ul class="hits" id="hits" aria-live="polite"></ul>
+          <p class="note">A small ranking model running in your browser with made-up products. The client’s search ran on Elasticsearch.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="case">
+      <p class="result">Over 1 million emails a day</p>
+      <div>
+        <h3>Marketing email module</h3>
+        <p class="where">HT Media</p>
+        <p>I built a sending module that fits the existing architecture and lets the marketing team reach people at this volume.</p>
+        <div class="try">
+          <label for="w">Workers: <span id="wn"></span></label>
+          <input type="range" id="w" min="1" max="24" value="4">
+          <div class="day"><div class="bar" id="wb"></div></div>
+          <p id="wt" aria-live="polite"></p>
+          <p class="note">1 million a day is about 11.6 emails every second. This model assumes each worker sends 2 a second, and the bar is one day.</p>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="job"><p class="dates">Feb 2026 to Aug 2026</p><div><h3>Software Engineer, EPAM Systems</h3><p>Built asynchronous in-house services with FastAPI, asyncio and Pydantic. Mentored 3 interns through code reviews and pair programming.</p></div></div>
+    <div class="job"><p class="dates">Feb 2022 to Jan 2026</p><div><h3>Senior Software Engineer, HT Media</h3><p>Built the IVR framework, Co-Pilot, the email module and a customer delight module. Worked with the audit team to fix critical vulnerabilities, which halved security incidents, and supported the move from GCP to AWS.</p></div></div>
+    <div class="job"><p class="dates">Mar 2021 to Feb 2022</p><div><h3>Associate IT, Unthinkable Solutions</h3><p>Built a financial application’s backend from scratch in Django, and the e-commerce search module.</p></div></div>
+    <div class="job"><p class="dates">Jan 2019 to Mar 2021</p><div><h3>Software Developer, MapMyIndia</h3><p>Built Django web applications, Python data collection tools, and data processing with Pandas and GeoPandas.</p></div></div>
+    <div class="job"><p class="dates">2013 to 2017</p><div><h3>B.Tech, G B Pant Government Engineering College</h3><p>New Delhi</p></div></div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <dt>Languages</dt><dd>Python, SQL, JavaScript</dd>
+      <dt>Frameworks</dt><dd>Django, Django REST Framework, FastAPI, Celery, Pydantic</dd>
+      <dt>Data and search</dt><dd>MySQL, MongoDB, Redis, Elasticsearch, Pandas</dd>
+      <dt>Infrastructure</dt><dd>AWS, Docker, RabbitMQ, Git, GitLab</dd>
+    </dl>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact Anuj</h2>
+    <p>Hiring for a backend role? Email me and tell me what you’re building.</p>
+    <div class="links">
+      <a href="mailto:anujkanojia13@gmail.com">anujkanojia13@gmail.com</a>
+      <a href="https://linkedin.com/in/anujkanojia13">LinkedIn</a>
+      <a href="https://github.com/anujkanojiagithub">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const css = getComputedStyle(document.documentElement);
+const LIVE = css.getPropertyValue('--live').trim(), DOWN = css.getPropertyValue('--down').trim(), LINE = css.getPropertyValue('--line').trim();
+
+/* ---------- Call network ---------- */
+const net = $('net'), cv = $('wires'), ctx = cv.getContext('2d'), MAX = 8;
+let vendors = [], calls = [], waiting = 0, ok = 0, re = 0, turn = 0, spawn = 0, last = 0;
+let running = !matchMedia('(prefers-reduced-motion: reduce)').matches, visible = true;
+
+const live = () => vendors.filter(v => v.up);
+function next() { const l = live(); return l.length ? l[turn++ % l.length] : null; }
+function send(from) { const v = next(); if (v) calls.push({ v, t: from || 0, dir: 1 }); else waiting++; }
+
+function measure() {
+  const b = net.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+  cv.width = b.width * d; cv.height = b.height * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  const r = $('router').getBoundingClientRect();
+  net.start = [r.right - b.left, r.top + r.height / 2 - b.top];
+  vendors.forEach(v => { const q = v.btn.getBoundingClientRect(); v.end = [q.left - b.left, q.top + q.height / 2 - b.top]; });
+  draw();
+}
+function at(v, t) {
+  const [x0, y0] = net.start, [x1, y1] = v.end, m = (x0 + x1) / 2, u = 1 - t;
+  return [u*u*u*x0 + 3*u*u*t*m + 3*u*t*t*m + t*t*t*x1, u*u*u*y0 + 3*u*u*t*y0 + 3*u*t*t*y1 + t*t*t*y1];
+}
+function draw() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  vendors.forEach(v => {
+    const [x0, y0] = net.start, [x1, y1] = v.end, m = (x0 + x1) / 2;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo(m, y0, m, y1, x1, y1);
+    ctx.setLineDash(v.up ? [] : [4, 5]); ctx.strokeStyle = v.up ? LINE : DOWN; ctx.lineWidth = 1.5; ctx.stroke();
+  });
+  ctx.setLineDash([]);
+  calls.forEach(c => { const [x, y] = at(c.v, c.t); ctx.fillStyle = c.dir > 0 ? LIVE : DOWN; ctx.fillRect(x - 3.5, y - 3.5, 7, 7); });
+}
+function numbers() {
+  $('s-ok').textContent = ok; $('s-re').textContent = re; $('s-wait').textContent = waiting;
+  vendors.forEach(v => { v.count.textContent = v.up ? v.n : 'down'; });
+}
+function step(now) {
+  requestAnimationFrame(step);
+  const dt = Math.min((now - last) / 1000, .05); last = now;
+  if (!running || !visible) return;
+  spawn += dt * 7;
+  while (spawn >= 1) { spawn--; send(); }
+  if (waiting && live().length && Math.random() < .5) { waiting--; send(); }
+  const keep = [];
+  calls.forEach(c => {
+    if (c.dir > 0 && !c.v.up) { c.dir = -1; re++; }
+    c.t += c.dir * dt * 1.1;
+    if (c.t >= 1) { c.v.n++; ok++; }
+    else if (c.t <= 0) { const v = next(); if (v) keep.push({ v, t: 0, dir: 1 }); else waiting++; }
+    else keep.push(c);
+  });
+  calls = keep; draw(); numbers();
+}
+function say(lead) {
+  const l = live();
+  $('status').textContent = lead + ' ' + (!l.length ? 'No vendor is left, so calls are waiting.'
+    : l.length === 1 ? 'Every call now depends on ' + l[0].name + '.' : 'Calls are shared by ' + l.length + ' vendors.');
+  $('add').disabled = vendors.length >= MAX;
+  numbers();
+}
+function setVendor(v, up) {
+  v.up = up; v.btn.setAttribute('aria-pressed', up);
+  say(up ? v.name + ' is back.' : v.name + ' is down.'); draw();
+}
+function addVendor() {
+  const name = 'Vendor ' + String.fromCharCode(65 + vendors.length);
+  const li = document.createElement('li'), btn = document.createElement('button'), a = document.createElement('span'), count = document.createElement('span');
+  btn.type = 'button'; btn.setAttribute('aria-pressed', 'true'); 
+  a.textContent = name; btn.append(a, count); li.append(btn); $('vendors').append(li);
+  const v = { name, btn, count, up: true, n: 0 };
+  btn.addEventListener('click', () => setVendor(v, !v.up));
+  vendors.push(v); return v;
+}
+function reset() {
+  vendors = []; calls = []; waiting = ok = re = turn = 0; $('vendors').replaceChildren();
+  for (let i = 0; i < 5; i++) addVendor();
+  measure(); say('Every vendor is up.');
+}
+function setRunning(on) { running = on; $('pause').textContent = on ? 'Pause' : 'Run'; }
+$('add').addEventListener('click', () => { const v = addVendor(); measure(); say(v.name + ' is plugged in.'); });
+$('reset').addEventListener('click', reset);
+$('pause').addEventListener('click', () => setRunning(!running));
+reset(); setRunning(running);
+new ResizeObserver(measure).observe(net);
+new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(net);
+requestAnimationFrame(step);
+
+/* ---------- Terminal ---------- */
+const out = $('out'), tin = $('tin'), hist = []; let hi = 0;
+const text = el => el.textContent.replace(/\s+/g, ' ').trim();
+function print(t, cls) { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; out.append(d); }
+function link(label, href) { const d = document.createElement('div'), a = document.createElement('a'); a.href = href; a.textContent = label; d.append(a); out.append(d); }
+const find = n => vendors.find(v => v.name.slice(-1).toLowerCase() === (n || '').toLowerCase());
+const cmds = {
+  help: ['list the commands', () => Object.entries(cmds).forEach(([k, c]) => print(k.padEnd(12) + c[0]))],
+  whoami: ['who I am', () => print('Anuj Kanojia. Backend engineer in Delhi.\n7+ years of Python, Django and FastAPI.')],
+  work: ['projects and results', () => document.querySelectorAll('.case').forEach(c => print(text(c.querySelector('h3')) + '\n  ' + text(c.querySelector('.result'))))],
+  experience: ['where I have worked', () => document.querySelectorAll('.job').forEach(j => print(text(j.querySelector('h3')) + '\n  ' + text(j.querySelector('.dates'))))],
+  skills: ['what I work with', () => document.querySelectorAll('#skills dt').forEach(d => print(text(d) + '\n  ' + text(d.nextElementSibling)))],
+  contact: ['how to reach me', () => { link('anujkanojia13@gmail.com', 'mailto:anujkanojia13@gmail.com'); link('linkedin.com/in/anujkanojia13', 'https://linkedin.com/in/anujkanojia13'); link('github.com/anujkanojiagithub', 'https://github.com/anujkanojiagithub'); }],
+  resume: ['open my resume', () => link('Open resume.pdf', 'resume.pdf')],
+  vendors: ['check the call network', () => vendors.forEach(v => print(v.name + '  ' + (v.up ? 'up    ' + v.n + ' calls' : 'down')))],
+  kill: ['take a vendor down: kill b', a => toggle(a, false)],
+  start: ['bring a vendor back: start b', a => toggle(a, true)],
+  clear: ['clear the screen', () => out.replaceChildren()]
+};
+function toggle(a, up) {
+  const v = find(a);
+  if (!v) return print('Name a vendor by letter, for example: ' + (up ? 'start' : 'kill') + ' b', 'err');
+  setVendor(v, up); print($('status').textContent);
+}
+function run(line) {
+  line = line.trim(); if (!line) return;
+  hist.push(line); hi = hist.length; print('anuj $ ' + line, 'cmd');
+  const [c, a] = line.toLowerCase().split(/\s+/);
+  if (Object.hasOwn(cmds, c)) cmds[c][1](a); else print(c + ' is not a command here. Type help to see the list.', 'err');
+  out.scrollTop = out.scrollHeight;
+}
+$('tform').addEventListener('submit', e => { e.preventDefault(); run(tin.value); tin.value = ''; });
+tin.addEventListener('keydown', e => {
+  if (e.key === 'Tab' && !e.shiftKey && tin.value) {
+    const m = Object.keys(cmds).find(k => k.startsWith(tin.value.toLowerCase()) && k !== tin.value);
+    if (m) { e.preventDefault(); tin.value = m; }
+  } else if (e.key === 'ArrowUp' && hi > 0) { e.preventDefault(); tin.value = hist[--hi]; }
+  else if (e.key === 'ArrowDown' && hi < hist.length) { e.preventDefault(); tin.value = hist[++hi] || ''; }
+});
+['work', 'skills', 'experience', 'kill b', 'start b', 'contact'].forEach(c => {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.addEventListener('click', () => run(c)); $('chips').append(b);
+});
+run('whoami'); print('Type help to see what else you can ask.');
+
+/* ---------- Search ---------- */
+const goods = ['Trail running shoes', 'Road running shoes', 'Leather office shoes', 'Running shorts', 'Wireless headphones', 'Wired headphones', 'Steel water bottle', 'Canvas backpack', 'Laptop backpack', 'Leather wallet', 'Cotton shirt', 'Desk lamp'];
+function dist(a, b) {
+  let r = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { let p = r[0]; r[0] = i; for (let j = 1; j <= b.length; j++) { const t = r[j]; r[j] = Math.min(r[j] + 1, r[j-1] + 1, p + (a[i-1] !== b[j-1])); p = t; } }
+  return r[b.length];
+}
+function match(q, w) { return q === w ? 1 : w.startsWith(q) ? .8 : q.length > 3 && dist(q, w) <= (q.length > 6 ? 2 : 1) ? .6 : 0; }
+function search() {
+  const qs = $('q').value.toLowerCase().split(/\s+/).filter(Boolean), hits = $('hits'); hits.replaceChildren();
+  if (!qs.length) { hits.textContent = 'Try shoes, backpak or leather.'; return; }
+  const res = goods.map(g => {
+    const ws = g.split(' '), marks = ws.map(w => Math.max(...qs.map(q => match(q, w.toLowerCase()))));
+    const score = qs.reduce((n, q) => n + Math.max(...ws.map(w => match(q, w.toLowerCase()))), 0) / qs.length;
+    return { ws, marks, score };
+  }).filter(r => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 5);
+  if (!res.length) { hits.textContent = 'Nothing matches. Try shoes, backpak or leather.'; return; }
+  res.forEach(r => {
+    const li = document.createElement('li'), n = document.createElement('span'), t = document.createElement('div'), b = document.createElement('div'), s = document.createElement('span');
+    r.ws.forEach((w, i) => { const e = document.createElement(r.marks[i] ? 'mark' : 'span'); e.textContent = w; n.append(e, ' '); });
+    t.className = 'track'; b.className = 'bar'; b.style.width = r.score * 100 + '%'; t.append(b);
+    s.className = 'num'; s.textContent = r.score.toFixed(2); li.append(n, t, s); hits.append(li);
+  });
+}
+$('q').addEventListener('input', search); search();
+
+/* ---------- Email workers ---------- */
+function workers() {
+  const w = +$('w').value, min = Math.round(1e6 / (2 * w) / 60), h = Math.floor(min / 60), late = min > 1440;
+  $('wn').textContent = w; $('wb').style.width = Math.min(100, min / 14.4) + '%'; $('wb').classList.toggle('late', late);
+  $('wt').textContent = '1 million emails take ' + h + 'h ' + min % 60 + 'm. ' + (late ? 'The queue falls behind every day.' : 'The queue clears within the day.');
+}
+$('w').addEventListener('input', workers); workers();
+})();
+</script>
+</body>
+</html>
